@@ -129,6 +129,110 @@
 
 
 
+## Vinícius Oliveira Piccazzio: Controle de Reservas
+
+<details>
+<summary>Caso de Uso: Aprovar / Recusar reservas</summary> 
+
+| **Campo**               | **Descrição**                                                                                                                                                                                                          |
+|-------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Identificador**       | UC03                                                                                                                                                                                                                 |
+| **Nome**                | Aprovar / Recusar reservas                                                                                                                                                                                          |
+| **Atores**              | Hóspede / Anfitrião / Sistema de pagamentos                                                                                                                                                                         |
+| **Sumário**             | O caso de uso descreve o processo pelo qual um anfitrião recebe e analisa solicitações de reserva feitas pelo hóspede, decidindo se aprova ou recusa a solicitação com base na disponibilidade, histórico do hóspede e as políticas da casa. |
+| **Complexidade**        | Média, pois como envolve interações entre o hóspede, o anfitrião e o sistema, múltiplos fatores são considerados para a decisão.                                                                                   |
+| **Regras de Negócio**   | • O anfitrião tem um prazo estipulado de 24h para responder à solicitação de reserva. <br> • O sistema deve garantir que as reservas não se sobreponham. <br> • Tanto as políticas de cancelamento quanto as regras da casa devem ser respeitadas. <br> • As avaliações dos hóspedes devem ser bem analisadas. |
+| **Pré-condições**        | • O hóspede deve ter um perfil criado. <br> • O imóvel do anfitrião deve estar listado e disponível para reserva nas datas solicitadas. <br> • O anfitrião deve estar ativo na plataforma e ter acesso à sua conta.  |
+| **Pós-condição**        | Dependendo dos critérios, a reserva é confirmada ou cancelada, e ambos os atores, hóspede e anfitrião, são notificados da decisão. Atualizando, dessa forma, o status da reserva.                                   |
+| **Pontos de Inclusão**  | • O anfitrião deve verificar a disponibilidade do seu imóvel. <br> • Analisar o histórico do hóspede, verificando suas antigas avaliações e informações pessoais. <br> • Analisar sobre os detalhes da reserva, como duração da estadia, quantidade de hóspedes e requisitos especiais. |
+| **Pontos de Extensão**  | • Comunicação entre as duas partes, para sanar possíveis dúvidas. <br> • Contatar o suporte da plataforma, caso haja alguma divergência na reserva, podendo ser informações ambíguas ou dúvidas.                      |
+  
+</details>
+
+<details>
+<summary>Fluxo Principal:</summary>
+
+| **Ações do Ator**                                                                                               | **Ações do Sistema**                                                                                                   |
+|------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
+| 1. O anfitrião recebe uma notificação de nova solicitação de reserva.                                           | 2. O sistema envia uma notificação por e-mail e/ou aplicativo ao anfitrião informando sobre a nova solicitação, incluindo detalhes como datas e número de hóspedes. |
+| 3. O anfitrião acessa a plataforma para revisar a solicitação.                                                  | 4. O sistema exibe a lista de solicitações pendentes, permitindo ao anfitrião selecionar a solicitação específica que deseja analisar. |
+| 5. O anfitrião revisa os detalhes da reserva, incluindo datas, número de hóspedes e mensagens adicionais do hóspede. | 6. O sistema apresenta todos os detalhes da solicitação, incluindo uma visão geral do perfil do hóspede e qualquer mensagem enviada junto à solicitação. |
+| 7. O anfitrião analisa o perfil do hóspede e verifica seu histórico de avaliações.                                | 8. O sistema exibe as avaliações anteriores do hóspede, mostrando comentários de outros anfitriões e uma média de classificações. |
+| 9. O anfitrião verifica a disponibilidade do imóvel para as datas solicitadas.                                   | 10. O sistema confirma a disponibilidade do imóvel, cruzando informações de outras reservas já feitas.                 |
+| 11. O anfitrião revisa as regras da casa que se aplicam à sua propriedade.                                        | 12. O sistema apresenta as regras da casa definidas pelo anfitrião, permitindo que ele avalie se o hóspede está em conformidade. |
+| 13. O anfitrião decide se aprova ou recusa a reserva com base nas informações revisadas.                         | 14. O sistema processa a decisão do anfitrião e registra a escolha (aprovação ou recusa).                             |
+| 15. Se o anfitrião optar por aprovar, ele pode enviar uma mensagem ao hóspede para confirmar ou discutir detalhes adicionais. | 16. O sistema notifica o hóspede sobre a decisão do anfitrião, incluindo quaisquer mensagens adicionais que o anfitrião tenha enviado. |
+| 17. Se a reserva for aprovada, o sistema inicia o processo de pagamento, retendo o valor até o check-in.       | 18. O sistema processa o pagamento, atualizando o status da reserva para "A pagar".                                    |
+| 19. O hóspede e o anfitrião recebem notificações finais sobre o status da reserva, detalhando as próximas etapas. | 20. O sistema atualiza o status da reserva na plataforma, tornando-a visível para ambas as partes, e registra todos os detalhes relevantes. |
+
+</details>
+
+<details>
+<summary>Fluxos alternativos:</summary>
+<details>
+<summary>Fluxo Alternativo 1 – Passo 6 - Avaliações do Hóspede Não Disponíveis</summary>
+
+| **Ações do Ator**                                                                                             | **Ações do Sistema**                                                                                         |
+|----------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
+| 6. O anfitrião acessa a solicitação, mas não encontra avaliações disponíveis para o hóspede.                  | 7. O sistema informa que não há avaliações anteriores do hóspede e sugere que o anfitrião considere outros fatores para a decisão. |
+| 8. O anfitrião decide se quer prosseguir com a análise ou recusar a reserva imediatamente.                    | 9. Se o anfitrião optar por prosseguir, o sistema continua exibindo os detalhes da reserva.                  |
+
+</details>
+
+<details>
+<summary>Fluxo Alternativo 2 – Passo 10: Imóvel Indisponível</summary>
+
+| **Ações do Ator**                                                                                             | **Ações do Sistema**                                                                                         |
+|----------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
+| 10. O anfitrião verifica a disponibilidade e descobre que o imóvel não está disponível nas datas solicitadas. | 11. O sistema informa ao anfitrião que o imóvel está reservado para outras datas e sugere opções de reprogramação. |
+| 12. O anfitrião decide recusar a reserva.                                                                      | 13. O sistema registra a recusa e notifica o hóspede sobre a indisponibilidade do imóvel.                   |
+
+</details>
+
+</details>
+
+
+<details>
+<summary>Fluxos de exceção:</summary>
+<details>
+<summary>Fluxo de Exceção 1: Passo 2 – Problemas de Acesso à Plataforma</summary>
+
+| **Ações do Ator**                                                                                             | **Ações do Sistema**                                                                                         |
+|----------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
+| 2. O anfitrião tenta acessar a plataforma, mas não consegue fazer login (ex.: senha incorreta).              | 3. O sistema exibe uma mensagem de erro, informando que as credenciais estão incorretas e sugere que o anfitrião redefina a senha ou tente novamente. |
+| 4. O anfitrião opta por redefinir a senha.                                                                    | 5. O sistema inicia o processo de redefinição de senha, enviando um link para o e-mail registrado.           |
+| 6. O anfitrião recebe o e-mail e segue as instruções para criar uma nova senha.                             | 7. O sistema atualiza as credenciais do anfitrião e permite o acesso à plataforma após a redefinição.       |
+| 8. O anfitrião tenta acessar a solicitação de reserva novamente.                                             | 9. O sistema exibe a lista de solicitações pendentes, permitindo ao anfitrião prosseguir com a análise.      |
+
+</details>
+
+<details>
+<summary>Fluxo de Exceção 2: Passo 4 - Condição em que o anfitrião não consegue acessar a solicitação</summary>
+
+| **Ações do Ator**                                                                                             | **Ações do Sistema**                                                                                         |
+|----------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
+| 4. O anfitrião tenta acessar a solicitação, mas encontra dificuldades técnicas (ex.: erro de login, falha de conexão). | 5. O sistema exibe uma mensagem de erro, informando que o acesso à solicitação não foi possível e sugere que o anfitrião tente novamente mais tarde. |
+| 6. O anfitrião pode optar por: <br> - Tentar novamente <br> - Entrar em contato com o suporte do sistema.   | 7. Se o anfitrião escolher tentar novamente, o sistema permite uma nova tentativa de acesso. <br> Se optar por suporte, o sistema fornece informações de contato ou um link para a página de ajuda. |
+
+</details>
+
+</details>
+
+
+<details>
+<summary>Regras de Negócio Casos de Uso:</summary>
+
+| **Número** | **Regra de Negócio**                                                                                                   |
+|------------|-------------------------------------------------------------------------------------------------------------------------|
+| RN1        | O anfitrião deve responder a solicitações de reserva em até 24 horas após recebê-las.                                 |
+| RN2        | O anfitrião pode recusar uma reserva com base em seu histórico de avaliações e conformidade com as regras da casa.    |
+| RN3        | Após a aprovação da reserva, o sistema deve atualizar o status para "A pagar" e reter o pagamento até o check-in.    |
+| RN4        | O hóspede deve receber uma notificação imediata sobre a decisão do anfitrião (aprovação ou recusa).                    |
+| RN5        | As regras da casa devem ser claramente definidas e visíveis para os hóspedes antes de eles solicitarem uma reserva.    |
+
+
+</details>
+
 
 ***
 
