@@ -204,7 +204,7 @@
 
 ***
 
-## Vinícius Oliveira Piccazzio: Controle de Reservas
+## Vinícius Oliveira Piccazzio: Aprovar / Recusar reservas
 
 <details>
 <summary>Caso de Uso: Aprovar / Recusar reservas</summary> 
