@@ -52,7 +52,7 @@
 </details>
 
 <details>
-<summary>Fluxo Alternativo 3 – Passo 9 - Nenhuma Propriedade Encontrada</summary>
+<summary>Fluxo Alternativo 3 – Passo 9 - Hóspede Salva a Busca para Consultas Futuras</summary>
 
 | Ações do Ator                                                      | Ações do Sistema                                                                           |
 |--------------------------------------------------------------------|-------------------------------------------------------------------------------------------|
