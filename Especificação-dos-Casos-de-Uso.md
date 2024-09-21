@@ -114,3 +114,107 @@
 | RN6    | O hóspede pode salvar os critérios de busca no sistema para reutilizá-los em consultas futuras e receber notificações automáticas de novas propriedades que correspondam aos filtros salvos. |
 
 </details>
+
+***
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+***
+
+## Carlos Eduardo Hayashi: Realizar Pagamento
+
+<details>
+<summary>Caso de Uso: Realizar pagamento</summary> 
+
+
+| **Campo**            | **Descrição**                                                                                                                                                                                                 |
+|----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Identificador**     | UC04                                                                                                                                                                                                          |
+| **Nome**             | Realizar pagamento.                                                                                                                                                                                          |
+| **Atores**           | Hóspede, Anfitrião e Sistema de Pagamento.                                                                                                                                                                   |
+| **Sumário**          | Esse UC é responsável por receber, processar e retornar o status do pagamento (aprovado ou recusado), todas as vezes que um hóspede chegar na conclusão de uma reserva.                                   |
+| **Complexidade**     | Média, por envolver todos os atores do diagrama e por ser um processo que manipula dados pessoais e financeiros. Em casos de erros nesse processo, pode ser gerado desconforto em múltiplas partes.        |
+| **Regras de Negócio**| • O hóspede deve cadastrar pelo menos uma forma de pagamento. <br> • O sistema deve gerar uma verificação de segurança antes de partir para o processo de pagamento. <br> • O sistema deve gerar e gerenciar um histórico de tentativas de pagamento na reserva em questão. |
+| **Pré-condições**    | O hóspede deve criar uma reserva e apresentar uma forma de pagamento válida.                                                                                                                                |
+| **Pós-condição**     | O status do processamento do pagamento é retornado para o hóspede e anfitrião. Em casos de status = sucesso, a reserva já está criada e paga; em casos de status = erro, é retornada uma nova tentativa para o hóspede. |
+| **Pontos de Inclusão** | Não possui.                                                                                                                                                                                                   |
+| **Pontos de Extensão** | Não possui.                                                                                                                                                                                                   |
+  
+</details>
+
+<details>
+<summary>Fluxo Principal:</summary>
+
+| **Ações do Ator**                                                                                                               | **Ações do Sistema**                                                                                                                                                              |
+|-------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 1. O hóspede acessa sua lista de reservas e seleciona a com o status “A pagar”. Caso esteja de acordo, clica em “Pagar”. | 2. O sistema retorna as informações sobre a estadia, como nome e endereço da locação, datas de entrada e saída, e o valor total.                                                  |
+| 3. O hóspede clica em “Continuar”.                                                                                           | 4. O sistema exibe uma lista com os valores cobrados, incluindo hospedagem, taxas e impostos, além de todas as formas de pagamento disponíveis.                                    |
+| 5. O hóspede escolhe um método de pagamento: pode optar por um já cadastrado ou cadastrar um novo método, inserindo os dados bancários, se necessário. Clica em "Realizar Pagamento". | 6. Por protocolo de segurança, o sistema gera uma etapa de verificação (Face ID ou senha).                                                                                     |
+| 7. Realiza o protocolo de segurança e clica em “Finalizar”.                                                                    | 8. Em caso de sucesso na validação, o sistema envia a solicitação ao Sistema de Pagamento, que valida o histórico financeiro do hóspede enquanto uma tela de “loading” é exibida. |
+|  | 9. Com o status do pagamento retornado, em caso de sucesso, ambas as partes são notificadas (hóspede e anfitrião), e a reserva é atualizada para "Pago".                                                                                                                                                                                    |
+
+</details>
+
+<details>
+<summary>Fluxos alternativos:</summary>
+<details>
+<summary>Fluxo Alternativo – Passo 5 – Erro ao adicionar um novo método de pagamento</summary>
+
+| **Ações do Ator**                                                                                                           | **Ações do Sistema**                                                                                                                                                    |
+|-----------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 5A. Caso o usuário deseja adicionar um novo cartão como método de pagamento, o mesmo insere os respectivos dados.         | 5B. O sistema valida os dados inseridos; caso haja erros, exibe uma mensagem informando: “Os dados estão inválidos, verifique os mesmos e tente novamente.”          |
+| 5C. O hóspede insere novamente os dados e clica em “Cadastrar”.                                                             | 5D. Caso os dados estejam corretos, o sistema adiciona o novo método em questão e prossegue para a autenticação de segurança.                                          |
+
+</details>
+
+<details>
+<summary>Fluxo Alternativo – Passo 6 – Erro na autenticação de segurança</summary>
+
+| **Ações do Ator**                                                                                           | **Ações do Sistema**                                                                                                                         |
+|-------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
+| 6A. O usuário realiza a autenticação de segurança, sendo o Face ID ou a inserção da senha.               | 6B. Em casos de falhas na autenticação, o sistema exibe a mensagem de erro e gera a possibilidade de o usuário tentar novamente ou escolher outra forma de autenticação. |
+| 6C. O hóspede escolhe a opção que deseja ou fecha o aplicativo.                                          |                                                                                                                                             |
+
+</details>
+
+</details>
+
+
+<details>
+<summary>Fluxos de exceção:</summary>
+<details>
+<summary>Fluxo de Exceção: Passo 8 – Falha no processamento de pagamento</summary>
+
+| **Ações do Ator**                                                                                             | **Ações do Sistema**                                                                                                                |
+|----------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
+| 8A. O sistema aguarda o processamento do pagamento, na tela contendo “loading”.                               | 8B. O sistema recebe do Sistema de pagamento que ocorreu falha no processamento e informa ao usuário que o “Pagamento não pode ser processado”. |
+| 8C. O usuário escolhe entre tentar novamente ou cancelar.                                                    | 8D. Caso escolha tentar novamente, o usuário volta ao passo 6, onde escolhe o método de pagamento, podendo optar pelo que retornou erro ou escolher outro método. |
+
+</details>
+</details>
+
+
+<details>
+<summary>Regras de Negócio Casos de Uso:</summary>
+
+| **Número** | **Regra de Negócio**                                                                                                                         |
+|------------|---------------------------------------------------------------------------------------------------------------------------------------------|
+| RN1        | Método de pagamento válido: O usuário deve apresentar, ao menos, uma forma de pagamento cadastrada.                                        |
+| RN2        | Gerenciar histórico: O sistema deve registrar todo o histórico de tentativas e conclusões de pagamentos.                                     |
+| RN3        | Segurança: O sistema deve solicitar uma validação antes de realizar o pagamento e entre transições financeiras realizadas, ambos os sistemas, o aplicativo e o sistema de pagamento, devem manter os dados do usuário criptografados. |
+| RN4        | Reembolso: Em casos de cancelamento, o reembolso deve ser realizado de forma correta com base nas políticas.                               |
+| RN5        | Notificações: Em transições de sucessos, ambas as partes devem ser notificadas.                                                            |
+| RN6        | Atualização do Status: Em transições de sucessos, o status da reserva deve ser alterado para “Paga”, em casos de erros, o status deve permanecer o mesmo. |
+
+</details>
