@@ -117,17 +117,92 @@
 
 ***
 
+## Vitor Tibães Santos: Reservar acomodação
+
+<details>
+<summary>Caso de Uso – Reservar acomodação</summary> 
+
+| **Campo**            | **Descrição**                                                                                                                                                 |
+|----------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Identificador**     | UC002                                                                                                                                                      |
+| **Nome**             | Reservar acomodação                                                                                                                                       |
+| **Atores**           | Hóspede.                                                                                                                                                  |
+| **Sumário**          | Neste caso de uso, o hóspede coloca as informações sobre os dias que ficará hospedado e realiza a sua reserva.                                            |
+| **Complexidade**     | Média, pois é onde o hóspede vai selecionar as datas, acomodação, quantidade de pessoas, faz o pagamento e recebe a confirmação.                          |
+| **Regras de Negócio**| Conexão com internet, quantidade de hóspedes, Código postal do usuário, data de check-in, data de check-out.                                               |
+| **Pré-condições**    | Estar afiliado, estar logado, acesso à internet.                                                                                                         |
+| **Pós-condição**     | Efetuar pagamento, usuário efetuou a reserva.                                                                                                            |
+| **Pontos de Inclusão**| Sem ponto de inclusão.                                                                                                                                   |
+| **Pontos de Extensão**| Sem ponto de extensão.                                                                                                                                   |
+  
+</details>
+
+<details>
+<summary>Fluxo Principal:</summary>
+
+| **Fluxo Principal**  |                                                                                                                                                        |
+|----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Ações do Ator**    | **Ações do Sistema**                                                                                                                                  |
+| 1. O hóspede escolhe uma acomodação. | 2. O sistema abre a tela para preencher informações sobre os dias de hospedagem.                                                  |
+| 3. O hóspede escolhe datas de check-in e de check-out. | 4. O sistema verifica se as datas estão disponíveis.                                                               |
+| 5. O hóspede adiciona a quantidade de pessoas que vão ficar na acomodação. | 6. O sistema verifica se a quantidade de pessoas é aceita para essa hospedagem.                                   |
+| 7. O hóspede clica em reservar. | 8. O sistema direciona para uma página de confirmação de dados.                                                                          |
+| 9. O hóspede confirma suas informações e meio de pagamento. | 10. O sistema faz sua reserva.                                                                                                           |
+
+</details>
+
+<details>
+<summary>Fluxos alternativos:</summary>
+<details>
+<summary>Fluxo Alternativo – Passo 3 – Data não disponível para reserva.</summary>
+
+| **Ações do Ator**                                                   | **Ações do Sistema**                                                                            |
+|---------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|
+| 1. No Passo 3, a acomodação não está disponível para a data selecionada. | 2. O sistema informa que a data não está disponível, solicitando outra data para o hóspede e impossibilitando a reserva. |
+
+</details>
+
+<details>
+<summary>Fluxo Alternativo – Passo 5 – Quantidade de pessoas não disponível para reserva.</summary>
+
+| **Ações do Ator**                                                               | **Ações do Sistema**                                                                            |
+|-------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|
+| 1. A quantidade de pessoas não é permitida pela hospedagem.                      | 2. O sistema informa que a quantidade de pessoas não é permitida, impossibilitando a reserva. |
+
+</details>
+
+</details>
 
 
+<details>
+<summary>Fluxos de exceção:</summary>
+<details>
+<summary>Fluxo de Exceção: Passo 9 - Dados inválidos</summary>
+
+| **Ações do Ator**                                       | **Ações do Sistema**                                                                    |
+|---------------------------------------------------------|----------------------------------------------------------------------------------------|
+| 1. Dados de cadastro inválidos                          | 2. O sistema solicita a correção dos dados inválidos antes de prosseguir com o processo de reserva. |
+| 3. Problema de Conectividade ou Falha no Sistema       | 4. O sistema exibe uma mensagem de erro informando para tentar novamente mais tarde.  |
+| 5. Acomodação indisponível                               | 6. O sistema avisa o hóspede que a acomodação não está mais disponível.              |
+
+</details>
+</details>
 
 
+<details>
+<summary>Regras de Negócio Casos de Uso:</summary>
+
+| **Número** | **Regra de Negócio**                                                                                   |
+|------------|-------------------------------------------------------------------------------------------------------|
+| RN1        | É necessário que o hóspede tenha acesso à internet para conseguir fazer a reserva.                  |
+| RN2        | O hóspede não pode se hospedar com uma quantidade de pessoas maior que a que é pré-definida pelo anfitrião. |
+| RN3        | Código postal do usuário.                                                                             |
+| RN4        | O hóspede deve se hospedar em datas que a hospedagem está disponível.                                |
+
+</details>
 
 
-
-
-
-
-
+***
 
 ## Vinícius Oliveira Piccazzio: Controle de Reservas
 
@@ -136,7 +211,7 @@
 
 | **Campo**               | **Descrição**                                                                                                                                                                                                          |
 |-------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Identificador**       | UC03                                                                                                                                                                                                                 |
+| **Identificador**       | UC003                                                                                                                                                                                                                 |
 | **Nome**                | Aprovar / Recusar reservas                                                                                                                                                                                          |
 | **Atores**              | Hóspede / Anfitrião / Sistema de pagamentos                                                                                                                                                                         |
 | **Sumário**             | O caso de uso descreve o processo pelo qual um anfitrião recebe e analisa solicitações de reserva feitas pelo hóspede, decidindo se aprova ou recusa a solicitação com base na disponibilidade, histórico do hóspede e as políticas da casa. |
@@ -244,7 +319,7 @@
 
 | **Campo**            | **Descrição**                                                                                                                                                                                                 |
 |----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Identificador**     | UC04                                                                                                                                                                                                          |
+| **Identificador**     | UC004                                                                                                                                                                                                          |
 | **Nome**             | Realizar pagamento.                                                                                                                                                                                          |
 | **Atores**           | Hóspede, Anfitrião e Sistema de Pagamento.                                                                                                                                                                   |
 | **Sumário**          | Esse UC é responsável por receber, processar e retornar o status do pagamento (aprovado ou recusado), todas as vezes que um hóspede chegar na conclusão de uma reserva.                                   |
