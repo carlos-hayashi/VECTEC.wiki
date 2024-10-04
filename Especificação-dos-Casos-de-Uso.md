@@ -130,8 +130,8 @@
 | **Sumário**          | Neste caso de uso, o hóspede coloca as informações sobre os dias que ficará hospedado e realiza a sua reserva.                                            |
 | **Complexidade**     | Média, pois é onde o hóspede vai selecionar as datas, acomodação, quantidade de pessoas, faz o pagamento e recebe a confirmação.                          |
 | **Regras de Negócio**| Conexão com internet, quantidade de hóspedes, Código postal do usuário, data de check-in, data de check-out.                                               |
-| **Pré-condições**    | Estar afiliado, estar logado, acesso à internet.                                                                                                         |
-| **Pós-condição**     | Efetuar pagamento, usuário efetuou a reserva.                                                                                                            |
+| **Pré-condições**    | Estar afiliado, estar logado, acesso à internet, imóveis disponíveis e aceite de termos e condições                                                                                                         |
+| **Pós-condição**     | Efetuar pagamento, usuário efetuou a reserva, atualização de status de imóvel “reservado”, envio de confirmação para proprietário e hóspede, registo de reserva no sistema                                                                                                            |
 | **Pontos de Inclusão**| Sem ponto de inclusão.                                                                                                                                   |
 | **Pontos de Extensão**| Sem ponto de extensão.                                                                                                                                   |
   
@@ -143,11 +143,15 @@
 | **Fluxo Principal**  |                                                                                                                                                        |
 |----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **Ações do Ator**    | **Ações do Sistema**                                                                                                                                  |
-| 1. O hóspede escolhe uma acomodação. | 2. O sistema abre a tela para preencher informações sobre os dias de hospedagem.                                                  |
-| 3. O hóspede escolhe datas de check-in e de check-out. | 4. O sistema verifica se as datas estão disponíveis.                                                               |
-| 5. O hóspede adiciona a quantidade de pessoas que vão ficar na acomodação. | 6. O sistema verifica se a quantidade de pessoas é aceita para essa hospedagem.                                   |
-| 7. O hóspede clica em reservar. | 8. O sistema direciona para uma página de confirmação de dados.                                                                          |
-| 9. O hóspede confirma suas informações e meio de pagamento. | 10. O sistema faz sua reserva.                                                                                                           |
+| 1. O hóspede faz uma busca por acomodações disponíveis. | 2. O sistema exibe uma lista de acomodações que correspondem aos critérios de busca e verifica a disponibilidade das datas. |
+| 3. O hóspede escolhe uma acomodação. | 4. O sistema exibe a tela de detalhes da acomodação, incluindo informações como preço, capacidade, políticas e datas disponíveis.       |
+| 5. O hóspede escolhe datas de check-in e de check-out. | 6. O sistema verifica a disponibilidade das datas no calendário da acomodação.                                             |
+| 7. O hóspede adiciona a quantidade de pessoas. | 8. O sistema verifica se o número de pessoas é compatível com o limite permitido pela acomodação.                                 |
+| 9. O hóspede clica em reservar. | 10. O sistema direciona o hóspede para uma página de revisão de informações, incluindo datas, quantidade de hóspedes e valor total da reserva. |
+| 11. O hóspede confirma suas informações e escolhe o meio de pagamento. | 12. O sistema realiza a cobrança e, se aprovada, prossegue com a reserva.                            |
+| 13. O sistema solicita a confirmação do anfitrião. | 14. O anfitrião recebe um aviso com as informações da reserva e pode confirmar ou recusar a solicitação.                               |
+| 15. O sistema envia a confirmação ao hóspede. | 16. O sistema bloqueia as datas no calendário da acomodação e envia a confirmação da reserva para o hóspede e o anfitrião.             |
+
 
 </details>
 
