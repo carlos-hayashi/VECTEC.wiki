@@ -143,14 +143,15 @@
 | **Fluxo Principal**  |                                                                                                                                                        |
 |----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **Ações do Ator**    | **Ações do Sistema**                                                                                                                                  |
-| 1. O hóspede faz uma busca por acomodações disponíveis. | 2. O sistema exibe uma lista de acomodações que correspondem aos critérios de busca e verifica a disponibilidade das datas. |
-| 3. O hóspede escolhe uma acomodação. | 4. O sistema exibe a tela de detalhes da acomodação, incluindo informações como preço, capacidade, políticas e datas disponíveis.       |
-| 5. O hóspede escolhe datas de check-in e de check-out. | 6. O sistema verifica a disponibilidade das datas no calendário da acomodação.                                             |
-| 7. O hóspede adiciona a quantidade de pessoas. | 8. O sistema verifica se o número de pessoas é compatível com o limite permitido pela acomodação.                                 |
-| 9. O hóspede clica em reservar. | 10. O sistema direciona o hóspede para uma página de revisão de informações, incluindo datas, quantidade de hóspedes e valor total da reserva. |
-| 11. O hóspede confirma suas informações e escolhe o meio de pagamento. | 12. O sistema realiza a cobrança e, se aprovada, prossegue com a reserva.                            |
-| 13. O sistema solicita a confirmação do anfitrião. | 14. O anfitrião recebe um aviso com as informações da reserva e pode confirmar ou recusar a solicitação.                               |
-| 15. O sistema envia a confirmação ao hóspede. | 16. O sistema bloqueia as datas no calendário da acomodação e envia a confirmação da reserva para o hóspede e o anfitrião.             |
+| 1. O hóspede faz uma busca por acomodações disponíveis. | 2. O sistema exibe uma lista de acomodações que correspondem aos critérios de busca, verificando a disponibilidade das datas no banco de dados. |
+| 3. O hóspede escolhe uma acomodação. | 4. O sistema exibe a tela de detalhes da acomodação, incluindo: preço, capacidade máxima, políticas do imóvel, datas disponíveis, fotos e avaliações. |
+| 5. O hóspede escolhe datas de check-in e de check-out. | 6. O sistema verifica se as datas selecionadas estão disponíveis no calendário da acomodação. Caso não estejam, o sistema exibe uma mensagem de erro ou sugere outras datas. |
+| 7. O hóspede adiciona a quantidade de pessoas que ficarão na acomodação. | 8. O sistema verifica se o número de pessoas é compatível com o limite permitido para aquela acomodação. Se exceder o limite, o sistema exibe uma mensagem de erro solicitando ajustes. |
+| 9. O hóspede clica em reservar. | 10. O sistema direciona o hóspede para uma página de revisão de informações, incluindo: datas de check-in e check-out, quantidade de hóspedes, valor total da reserva (incluindo taxas e impostos), e dados do hóspede. |
+| 11. O hóspede confirma suas informações e escolhe o meio de pagamento. | 12. O sistema processa o pagamento, verificando a validade do cartão ou método escolhido. Se aprovado, o sistema prossegue; caso contrário, exibe uma mensagem de erro. |
+| 13. O sistema solicita a confirmação do anfitrião. | 14. O anfitrião recebe um aviso com as informações da reserva (datas, quantidade de hóspedes, etc.) e pode confirmar ou recusar a solicitação. Se confirmado, o sistema bloqueia as datas no calendário. Caso seja recusado, o sistema informa ao hóspede. |
+| 15. O sistema envia a confirmação ao hóspede. | 16. O sistema envia um e-mail/aviso ao hóspede com a confirmação da reserva, detalhes da estadia, e informações de contato do anfitrião. As datas são bloqueadas no calendário e o status da reserva é atualizado para "confirmada". |
+
 
 
 </details>
