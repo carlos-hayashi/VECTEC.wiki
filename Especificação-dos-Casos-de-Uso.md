@@ -316,22 +316,22 @@
 
 ***
 
-## Carlos Eduardo Hayashi: Realizar Pagamento
+## Carlos Eduardo Hayashi: Publicar Propriedade
 
 <details>
-<summary>Caso de Uso: Realizar pagamento</summary> 
+<summary>Caso de Uso: Publicar propriedade </summary> 
 
 
 | **Campo**            | **Descrição**                                                                                                                                                                                                 |
 |----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Identificador**     | UC004                                                                                                                                                                                                          |
-| **Nome**             | Realizar pagamento.                                                                                                                                                                                          |
-| **Atores**           | Hóspede, Anfitrião e Sistema de Pagamento.                                                                                                                                                                   |
-| **Sumário**          | Esse UC é responsável por receber, processar e retornar o status do pagamento (aprovado ou recusado), todas as vezes que um hóspede chegar na conclusão de uma reserva.                                   |
-| **Complexidade**     | Média, por envolver todos os atores do diagrama e por ser um processo que manipula dados pessoais e financeiros. Em casos de erros nesse processo, pode ser gerado desconforto em múltiplas partes.        |
-| **Regras de Negócio**| • O hóspede deve cadastrar pelo menos uma forma de pagamento. <br> • O sistema deve gerar uma verificação de segurança antes de partir para o processo de pagamento. <br> • O sistema deve gerar e gerenciar um histórico de tentativas de pagamento na reserva em questão. |
-| **Pré-condições**    | O hóspede deve criar uma reserva e apresentar uma forma de pagamento válida.                                                                                                                                |
-| **Pós-condição**     | O status do processamento do pagamento é retornado para o hóspede e anfitrião. Em casos de status = sucesso, a reserva já está criada e paga; em casos de status = erro, é retornada uma nova tentativa para o hóspede. |
+| **Identificador**     | UC01                                                                                                                                                                                                          |
+| **Nome**             | Publicar propriedade.                                                                                                                                                                                          |
+| **Atores**           | Anfitrião.                                                                                                                                                                   |
+| **Sumário**          | O anfitrião navega até a seção de gerenciamento de propriedades e inicia o processo de publicação de uma nova propriedade. Durante este processo, ele insere informações necessárias, como descrição, fotos, preços e regras da casa. Após a conclusão da publicação, a propriedade cadastrada se torna disponível para hóspedes em potencial na plataforma.                                   |
+| **Complexidade**     | Média, Por envolver diversas etapas na hora da publicação da propriedade, como a inserção de detalhes, upload de fotos, definição de preços e definição das regras da casa.        |
+| **Regras de Negócio**| • O anfitrião deve ter uma conta verificada. <br> • As informações fornecidas com relação a propriedade a ser pulicada devem ser verdadeiras e precisas. <br> • O anfitrião deve possuir os direitos legais da residência ou ter uma permissão por escrito e registrada do proprietário. <br> • A propriedade deve apresentar boas condições para uma hospedagem. |
+| **Pré-condições**    | • O usuário deve estar logado e afiliado como anfitrião. <br> • O anfitrião deve estar de acordo com as normas em relação a publicação de uma propriedade. <br> • O anfitrião deve ter acesso à internet.                                                                                                                                |
+| **Pós-condição**     | • O status da publicação é retornado para o usuário, se foi cadastrado com sucesso ou não. <br> • A propriedade se torna visível em buscas realizadas por hospedes. <br> • A propriedade é exibida na lista de propriedades cadastrada pelo usuário. |
 | **Pontos de Inclusão** | Não possui.                                                                                                                                                                                                   |
 | **Pontos de Extensão** | Não possui.                                                                                                                                                                                                   |
   
@@ -342,33 +342,44 @@
 
 | **Ações do Ator**                                                                                                               | **Ações do Sistema**                                                                                                                                                              |
 |-------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 1. O hóspede acessa sua lista de reservas e seleciona a com o status “A pagar”. Caso esteja de acordo, clica em “Pagar”. | 2. O sistema retorna as informações sobre a estadia, como nome e endereço da locação, datas de entrada e saída, e o valor total.                                                  |
-| 3. O hóspede clica em “Continuar”.                                                                                           | 4. O sistema exibe uma lista com os valores cobrados, incluindo hospedagem, taxas e impostos, além de todas as formas de pagamento disponíveis.                                    |
-| 5. O hóspede escolhe um método de pagamento: pode optar por um já cadastrado ou cadastrar um novo método, inserindo os dados bancários, se necessário. Clica em "Realizar Pagamento". | 6. Por protocolo de segurança, o sistema gera uma etapa de verificação (Face ID ou senha).                                                                                     |
-| 7. Realiza o protocolo de segurança e clica em “Finalizar”.                                                                    | 8. Em caso de sucesso na validação, o sistema envia a solicitação ao Sistema de Pagamento, que valida o histórico financeiro do hóspede enquanto uma tela de “loading” é exibida. |
-|  | 9. Com o status do pagamento retornado, em caso de sucesso, ambas as partes são notificadas (hóspede e anfitrião), e a reserva é atualizada para "Pago".                                                                                                                                                                                    |
-
+| 1. O anfitrião realiza login na plataforma. | 2. O sistema realiza a validação do login e senha fornecidos pelo anfitrião.                                                  |
+| 3. O anfitrião acessa o menu do gerenciamento de propriedades.                                                                                           | 4. O sistema retorna uma lista contendo as propriedades.                                    |
+| 5. O anfitrião clica em “Adicionar”. | 6. O sistema retorna o formulário contendo as informações necessárias para a publicação.                                                                                     |
+| 7. O anfitrião insere as informações obrigatórias (descrição, fotos, preços e regras) e, se desejar, informações adicionais.                                                                    | 8. O sistema realiza a validação das informações informadas, como o tamanho das fotos inseridas. |
+| 9. Com as validações das informações realizadas, o anfitrião clica em “Publicar”.                                                                                                                                                                                      | 10. O sistema exibe para o anfitrião, as informações inseridas e pede sua confirmação. |
+| 11. O anfitrião clica em “Confirmar”.                                                                                                                                                                                      | 12. O sistema publica a propriedade e notifica o usuário que a publicação foi realiza com sucesso. |
+| 13. O anfitrião é redirecionado para a lista de suas propriedades publicadas.  
 </details>
 
 <details>
 <summary>Fluxos alternativos:</summary>
 <details>
-<summary>Fluxo Alternativo – Passo 5 – Erro ao adicionar um novo método de pagamento</summary>
+<summary>Fluxo Alternativo – Passo 1 - Erro ao realizar Login</summary>
 
 | **Ações do Ator**                                                                                                           | **Ações do Sistema**                                                                                                                                                    |
 |-----------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 5A. Caso o usuário deseja adicionar um novo cartão como método de pagamento, o mesmo insere os respectivos dados.         | 5B. O sistema valida os dados inseridos; caso haja erros, exibe uma mensagem informando: “Os dados estão inválidos, verifique os mesmos e tente novamente.”          |
-| 5C. O hóspede insere novamente os dados e clica em “Cadastrar”.                                                             | 5D. Caso os dados estejam corretos, o sistema adiciona o novo método em questão e prossegue para a autenticação de segurança.                                          |
+| 1. No passo 1, o anfitrião informa credenciais incorretas.                               | 2. O sistema exibe uma mensagem de erro, informando que as credencias estão incorretas e solicita uma nova tentativa de login |
+| 3. O anfitrião informa novamente suas credenciais tenta novamente.                                | 4. O sistema realiza uma contagem de 3 tentativas de login. Após as 3 tentativas, o acesso é bloqueado temporariamente e o anfitrião é solicitado a recuperar a senha. |
+| 5. O anfitrião redefine sua senha e informa suas credencias com a senha nova.                                                    | 6. Caso as credenciais informadas sejam corretas na nova tentativa, retorna para o fluxo principal, caso as credencias continuarem incorretas, o sistema exibe novamente a mensagem de erro. |
 
 </details>
 
 <details>
-<summary>Fluxo Alternativo – Passo 6 – Erro na autenticação de segurança</summary>
+<summary>Fluxo Alternativo – Passo 7 – Erro nas informações inseridas</summary>
 
-| **Ações do Ator**                                                                                           | **Ações do Sistema**                                                                                                                         |
-|-------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
-| 6A. O usuário realiza a autenticação de segurança, sendo o Face ID ou a inserção da senha.               | 6B. Em casos de falhas na autenticação, o sistema exibe a mensagem de erro e gera a possibilidade de o usuário tentar novamente ou escolher outra forma de autenticação. |
-| 6C. O hóspede escolhe a opção que deseja ou fecha o aplicativo.                                          |                                                                                                                                             |
+| **Ações do Ator**                                                                                                           | **Ações do Sistema**                                                                                                                                                    |
+|-----------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 7. No passo 7, o anfitrião tenta publicar a propriedade.                                | 8. O sistema realiza a validação das informações, identifica erro nos campos, como informações obrigatórias não preenchidas, e retorna para o anfitrião, o erro em questão.  |
+| 9. O anfitrião corrige os campos que apresentam erros e tenta publicar novamente.                                                     | 10. Caso os campos estejam todos corretos, é retornado para o fluxo principal, caso contrário é exibido os campos que permanecem incorretos.  |
+
+</details>
+
+<details>
+<summary>Fluxo Alternativo – Passo 11 – Cancelamento do Processo </summary>
+
+| **Ações do Ator**                                                                                                           | **Ações do Sistema**                                                                                                                                                    |
+|-----------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 11. No passo 11, caso o anfitrião clique em “Cancelar”.                                 | 12. O sistema retorna ao menu de gerenciamento de propriedades sem realizar a publicação da propriedade.   |
 
 </details>
 
@@ -378,14 +389,24 @@
 <details>
 <summary>Fluxos de exceção:</summary>
 <details>
-<summary>Fluxo de Exceção: Passo 8 – Falha no processamento de pagamento</summary>
+<summary>Fluxo de Exceção: Passo 3 – Sem conexão com a internet</summary>
 
-| **Ações do Ator**                                                                                             | **Ações do Sistema**                                                                                                                |
-|----------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
-| 8A. O sistema aguarda o processamento do pagamento, na tela contendo “loading”.                               | 8B. O sistema recebe do Sistema de pagamento que ocorreu falha no processamento e informa ao usuário que o “Pagamento não pode ser processado”. |
-| 8C. O usuário escolhe entre tentar novamente ou cancelar.                                                    | 8D. Caso escolha tentar novamente, o usuário volta ao passo 6, onde escolhe o método de pagamento, podendo optar pelo que retornou erro ou escolher outro método. |
+| **Ações do Ator**                                                                                           | **Ações do Sistema**                                                                                                                         |
+|-------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
+| 3. No passo 3, quando o anfitrião acessa o gerenciamento de propriedades.               | 4. O sistema detecta que não há conexão com a internet.  |
+| | 5. Como não há conexão com a internet, a lista de propriedades é retornada como vazia e o sistema pede para o anfitrião tentar novamente.                                           |                                                                                                                                             |
+</details>
+
+<details>
+<summary>Fluxo de Exceção – Passo 11 – Falha no Sistema</summary>
+
+| **Ações do Ator**                                                                                                           | **Ações do Sistema**                                                                                                                                                    |
+|-----------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 11. No passo 11, quando o anfitrião clica em “Confirmar” para adicionar uma propriedade. | 12. O sistema não consegue realizar o cadastro, pois encontra uma falha interna no próprio sistema, esse erro, então, é exibido ao usuário.   |
+| 13. O usuário clica novamente em “Confirmar” ou tenta novamente mais tarde.                                                      | 14. Caso o usuário clique em “Confirmar” novamente, caso o sistema esteja estável, a publicação é realizada com sucesso e informada ao usuário, caso contrário, o erro do sistema é exibido novamente.   |
 
 </details>
+
 </details>
 
 
@@ -394,11 +415,11 @@
 
 | **Número** | **Regra de Negócio**                                                                                                                         |
 |------------|---------------------------------------------------------------------------------------------------------------------------------------------|
-| RN1        | Método de pagamento válido: O usuário deve apresentar, ao menos, uma forma de pagamento cadastrada.                                        |
-| RN2        | Gerenciar histórico: O sistema deve registrar todo o histórico de tentativas e conclusões de pagamentos.                                     |
-| RN3        | Segurança: O sistema deve solicitar uma validação antes de realizar o pagamento e entre transições financeiras realizadas, ambos os sistemas, o aplicativo e o sistema de pagamento, devem manter os dados do usuário criptografados. |
-| RN4        | Reembolso: Em casos de cancelamento, o reembolso deve ser realizado de forma correta com base nas políticas.                               |
-| RN5        | Notificações: Em transições de sucessos, ambas as partes devem ser notificadas.                                                            |
-| RN6        | Atualização do Status: Em transições de sucessos, o status da reserva deve ser alterado para “Paga”, em casos de erros, o status deve permanecer o mesmo. |
-
+| RN1        | Conta verificada: Garante que apenas usuários verificados e afiliados como anfitriões possam publicar propriedades, aumentando a segurança da plataforma.                                        |
+| RN2        | Informações verídicas: Impede fraudes e garante a transparência das informações apresentadas aos hóspedes.                                      |
+| RN3        | Proprietário legal: O anfitrião deve possuir os direitos legais da residência ou ter uma permissão por escrito e registrada do proprietário, com isso, é criado uma proteção para os direitos de propriedade e são evitados problemas legais.  |
+| RN4        | Propriedades em boas condições: Todas as propriedades ativas na plataforma, devem apresentar boas condições para hospedagens, assegurando uma experiência agradável e segura aos hóspedes.                                |
+| RN5        | Aceitar os termos e condições: O anfitrião deve aceitar os termos e condições da plataforma antes de publicar uma propriedade, etapa crucial para a operação legal da plataforma.                                                             |
+| RN6        | Imagens obrigatórias: Cada propriedade cadastrada deve apresentar um carrossel com no mínimo 5 imagens, sendo 1 externa e 4 internas, por se tratar de um contexto fundamental para a apresentação da propriedade e atração de hóspedes.  |
+| RN7        | Preços da hospedagem: O preço atribuído em uma propriedade deve estar de acordo com o intervalo aceito pela plataforma.   |
 </details>
