@@ -1,63 +1,72 @@
-## Edson Luiz Cardoso Ohira: Buscar Propriedade
+## Edson Luiz Cardoso Ohira: Cancelar Reserva (Hóspede)
 
 <details>
-<summary>Caso de Uso: Buscar Propriedade</summary> 
+<summary>Caso de Uso: Cancelar Reserva (Hóspede)</summary> 
 
-| **Campo**          | **Descrição**                                                                                                                                                                                                                                                                              |
-|--------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Identificador**   | UC001                                                                                                                                                                                                                                                                                       |
-| **Nome**           | Buscar Propriedade                                                                                                                                                                                                                                                                         |
-| **Atores**         | Hóspede                                                                                                                                                                                                                                                                                     |
-| **Sumário**        | O UC "Buscar Propriedade" descreve o processo em que o locatário utiliza o sistema para localizar propriedades disponíveis para locação de curto prazo, aplicando filtros de busca e critérios específicos como localização, preço, datas de disponibilidade e tipo de imóvel.                     |
-| **Complexidade**   | Média. O UC "Buscar Propriedade" envolve a aplicação de filtros e validações para localizar propriedades.                                                                                                                                                                                  |
-| **Regras de Negócio** | • O sistema deve permitir que o usuário aplique múltiplos filtros simultaneamente (ex.: localização, data de entrada/saída, número de quartos, preço). <br> • As propriedades exibidas devem estar disponíveis para as datas selecionadas e atender aos critérios do locatário. <br> • O sistema deve validar as datas e a disponibilidade da propriedade antes de exibir os resultados. <br> • O Hóspede deve estar logado no sistema para realizar buscas personalizadas. <br> • O sistema deve permitir a ordenação dos resultados com base em critérios como preço, distância, avaliação de usuários, entre outros. |
-| **Pré-condições**   | • O hóspede deve ter acesso à interface do sistema. <br> • O sistema deve estar online e conectado ao banco de dados de propriedades. <br> • O usuário deve aceitar os Termos de Uso e a Política de Privacidade antes de usar a funcionalidade de busca, se for a primeira vez que está acessando o sistema. |
-| **Pós-condição**   | • Uma lista de propriedades disponíveis, conforme os critérios de busca aplicados, será exibida ao locatário. <br> • O hóspede poderá visualizar detalhes de cada propriedade e continuar para o processo de reserva. |
-| **Pontos de Inclusão** | Não possui.                                                                                                                                                                                                                                                                                |
-| **Pontos de Extensão** | Não possui.                                                                                                                                                                                                                                                                                |
+| **Identificador** | UC001 |
+|-------------------|-------|
+| **Nome**          | Cancelar Reserva (Hóspede) |
+| **Atores**        | Hóspede |
+| **Sumário**       | Este caso de uso permite que o hóspede cancele uma reserva confirmada antes da data de check-in. O hóspede pode acessar suas reservas e selecionar qual deseja cancelar. |
+| **Complexidade**  | Média. O caso de uso envolve verificações de status da reserva, autenticação do hóspede e notificação do anfitrião. |
+| **Regras de Negócio** | - O hóspede pode cancelar a reserva até 48 horas antes do check-in sem penalidades. <br>- Se o cancelamento for feito entre 48 e 24 horas antes do check-in, uma taxa de 20% do valor total da reserva será aplicada. <br>- Cancelamentos realizados com menos de 24 horas de antecedência resultam na perda total do valor da reserva. <br>- A notificação ao anfitrião deve ocorrer imediatamente após o cancelamento ser confirmado. |
+| **Pré-condições** | - O hóspede deve ter uma reserva confirmada na plataforma. <br>- O hóspede deve estar autenticado no sistema (logado em sua conta). <br>- O hóspede deve ter acesso à internet para realizar o cancelamento. |
+| **Pós-condição**  | - A reserva é atualizada para o status "Cancelada" no sistema. <br>- O hóspede recebe uma confirmação do cancelamento, incluindo informações sobre qualquer penalidade aplicada, se houver. <br>- O anfitrião é notificado sobre o cancelamento, permitindo que ele atualize a disponibilidade de sua propriedade. |
+| **Pontos de Inclusão** | - |
+| **Pontos de Extensão** | - |
+
 </details>
 
 <details>
 <summary>Fluxo Principal:</summary>
 
-| **Ações do Ator**                                                                       | **Ações do Sistema**                                                                                     |
-|-----------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------|
-| 1. O Hóspede acessa a funcionalidade de busca de propriedades.                         | 2. O sistema exibe a interface de busca, permitindo ao hóspede inserir critérios de pesquisa.          |
-| 3. O Hóspede insere os filtros de busca (localização, preço, data, etc.).              | 4. O sistema valida os dados inseridos e executa a pesquisa no banco de dados de propriedades.         |
-| 5. O Hóspede confirma a busca.                                                        | 6. O sistema exibe uma lista de propriedades que atendem aos critérios de busca, incluindo detalhes como preço, localização e datas disponíveis. |
-| 7. O Hóspede visualiza as propriedades e seleciona uma para obter mais detalhes.        | 8. O sistema exibe os detalhes completos da propriedade selecionada, incluindo fotos, descrições e avaliações. |
-| 9. O Hóspede pode voltar à lista de resultados ou prosseguir para reservar a propriedade selecionada. | 10. O sistema permite ao hóspede voltar aos resultados ou continuar para o fluxo de reserva.           |
+| **Ações do Ator**                                                | **Ações do Sistema**                                             |
+|------------------------------------------------------------------|-----------------------------------------------------------------|
+| 1. O hóspede faz login na plataforma.                           | 2. O sistema autentica o hóspede e exibe a página inicial.    |
+| 3. O hóspede navega até a seção "Minhas Reservas".             | 4. O sistema exibe a lista de reservas do hóspede.             |
+| 5. O hóspede seleciona a reserva que deseja cancelar.           | 6. O sistema exibe os detalhes da reserva selecionada, incluindo as informações de cancelamento. |
+| 7. O hóspede clica no botão "Cancelar Reserva".                 | 8. O sistema verifica se o cancelamento é permitido com base nas regras de negócio. |
+| 9. O hóspede confirma o cancelamento na mensagem de aviso.      | 10. O sistema processa o cancelamento e atualiza o status da reserva para "Cancelada". |
+| 11. O sistema aplica penalidades, se houver, e calcula o reembolso. | 12. O sistema notifica o hóspede sobre a confirmação do cancelamento e qualquer penalidade aplicada. |
+| 13. O sistema envia uma notificação ao anfitrião sobre o cancelamento. | 14. O anfitrião recebe a notificação do sistema sobre a reserva cancelada. |
+| 15. O hóspede pode retornar à página inicial ou visualizar outras reservas. | 16. O sistema exibe a página inicial ou a lista de reservas atualizada do hóspede. |
+| 17. O hóspede faz logout da plataforma.                         | 18. O sistema encerra a sessão do hóspede.                     |
+
 </details>
 
 <details>
 <summary>Fluxos alternativos:</summary>
 <details>
-<summary>Fluxo Alternativo 1 – Passo 4 - Falha na Validação dos Dados Inseridos</summary>
+<summary>Fluxo Alternativo 1 – Cancelamento não permitido</summary>
 
-| Ações do Ator                                                      | Ações do Sistema                                                                            |
-|--------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
-| 4. Falha na Validação dos Dados Inseridos.                         | 5. O sistema identifica a falha na validação dos dados inseridos.                         |
-| 6. O Hóspede é notificado sobre os erros nos filtros de busca.     | 7. O sistema exibe uma mensagem de erro detalhada, solicitando ao hóspede que corrija as informações antes de continuar. |
+| **Ações do Ator**                                                | **Ações do Sistema**                                             |
+|------------------------------------------------------------------|-----------------------------------------------------------------|
+| 1. O hóspede tenta cancelar uma reserva.                        | 2. O sistema verifica se o cancelamento é permitido.           |
+| 3. O sistema determina que o cancelamento não é permitido (por exemplo, porque o hóspede está tentando cancelar a reserva menos de 24 horas antes do check-in). | 4. O sistema exibe uma mensagem de erro informando que o cancelamento não é permitido e explica as regras de cancelamento. |
 
-</details>
-
-<details>
-<summary>Fluxo Alternativo 2 – Passo 6 - Nenhuma Propriedade Encontrada</summary>
-
-| Ações do Ator                                                      | Ações do Sistema                                                                           |
-|--------------------------------------------------------------------|-------------------------------------------------------------------------------------------|
-| 6. O Hóspede insere filtros de busca que não resultam em nenhuma propriedade disponível. | 7. O sistema não encontra propriedades que correspondam aos critérios de busca.          |
-| 8. O Hóspede é informado sobre a ausência de propriedades correspondentes. | 9. O sistema exibe uma mensagem sugerindo que o hóspede ajuste os filtros de pesquisa (ex.: ampliar o intervalo de datas ou a faixa de preço). |
 
 </details>
 
 <details>
-<summary>Fluxo Alternativo 3 – Passo 9 - Hóspede Salva a Busca para Consultas Futuras</summary>
+<summary>Fluxo Alternativo 2 – Cancelamento com penalidade</summary>
 
-| Ações do Ator                                                      | Ações do Sistema                                                                           |
-|--------------------------------------------------------------------|-------------------------------------------------------------------------------------------|
-| 9. O Hóspede decide salvar os critérios de busca para utilizar em futuras consultas. | 10. O sistema salva os filtros de busca nos dados de perfil do hóspede e confirma a ação. |
-| 11. O Hóspede será notificado sobre novas propriedades que correspondam aos critérios salvos. | 12. O sistema envia notificações para o hóspede quando novas propriedades que atendem aos critérios forem adicionadas. |
+| **Ações do Ator**                                                | **Ações do Sistema**                                             |
+|------------------------------------------------------------------|-----------------------------------------------------------------|
+| 1. O hóspede tenta cancelar uma reserva.                        | 2. O sistema verifica as regras de cancelamento.               |
+| 3. O sistema determina que o cancelamento pode ocorrer, mas com uma penalidade (por exemplo, entre 48 e 24 horas antes do check-in). | 4. O sistema apresenta uma mensagem ao hóspede informando sobre a penalidade que será aplicada. |
+| 5. O hóspede confirma o cancelamento.                           | 6. O sistema processa o cancelamento, aplica a penalidade e calcula o reembolso. |
+
+
+</details>
+
+<details>
+<summary>Fluxo Alternativo 3 – Erro no sistema</summary>
+
+| **Ações do Ator**                                          | **Ações do Sistema**                                         |
+|------------------------------------------------------------|-------------------------------------------------------------|
+| 1. O hóspede tenta cancelar uma reserva.                  | 2. O sistema inicia o processo de cancelamento.            |
+| 3. O sistema encontra um erro.                             | 4. O sistema exibe uma mensagem de erro informando que não foi possível processar o cancelamento no momento. |
+
 
 </details>
 
@@ -68,32 +77,35 @@
 <details>
 <summary>Fluxos de exceção:</summary>
 <details>
-<summary>Fluxo de Exceção 1 - Passo 2: Sistema Fora do Ar</summary>
+<summary>Fluxo de Exceção 1 - Hóspede não autenticado</summary>
 
-| Ações do Ator                                                      | Ações do Sistema                                                                           |
-|--------------------------------------------------------------------|-------------------------------------------------------------------------------------------|
-| 2. O Hóspede tenta acessar a funcionalidade de busca de propriedades. | 3. O sistema está indisponível devido a uma falha técnica ou manutenção.                  |
-| 4. O Hóspede não consegue acessar a funcionalidade.                | 5. O sistema exibe uma mensagem de erro informando a indisponibilidade e sugere tentar novamente mais tarde. |
+| **Ações do Ator**                                          | **Ações do Sistema**                                         |
+|------------------------------------------------------------|-------------------------------------------------------------|
+| 1. O hóspede tenta acessar suas reservas sem estar autenticado. | 2. O sistema detecta que o hóspede não está logado.       |
+| 3. O hóspede é redirecionado para a página de login.     | 4. O sistema exibe a mensagem solicitando autenticação.    |
 
-</details>
-
-<details>
-<summary>Fluxo de Exceção 2 - Passo 4: Conexão de Rede Interrompida Durante a Busca</summary>
-
-| Ações do Ator                                                      | Ações do Sistema                                                                           |
-|--------------------------------------------------------------------|-------------------------------------------------------------------------------------------|
-| 4. O Hóspede confirma os filtros de busca, mas a conexão de rede é perdida antes de completar a pesquisa. | 5. O sistema não consegue realizar a busca devido à falha de conexão.                   |
-| 6. O Hóspede percebe que a busca não foi realizada.               | 7. O sistema exibe uma mensagem informando que a busca não pôde ser concluída e recomenda verificar a conexão de rede. |
 
 </details>
 
 <details>
-<summary>Fluxo de Exceção 3 - Passo 6: Erro na Integração com API Externa (Mapas ou Preços)</summary>
+<summary>Fluxo de Exceção 2 - Reserva não encontrada</summary>
 
-| Ações do Ator                                                      | Ações do Sistema                                                                           |
-|--------------------------------------------------------------------|-------------------------------------------------------------------------------------------|
-| 6. O Hóspede seleciona uma propriedade para visualizar detalhes completos (incluindo mapa ou informações adicionais de preços). | 7. O sistema tenta acessar dados de uma API externa, mas ocorre uma falha na integração. |
-| 8. O Hóspede não consegue visualizar o mapa ou as informações adicionais. | 9. O sistema exibe uma mensagem informando que certas informações não estão disponíveis no momento, mas os dados principais da propriedade ainda são exibidos. |
+| **Ações do Ator**                                         | **Ações do Sistema**                                       |
+|-----------------------------------------------------------|-----------------------------------------------------------|
+| 1. O hóspede tenta cancelar uma reserva.                 | 2. O sistema tenta localizar a reserva na base de dados.  |
+| 3. O sistema não encontra a reserva.                     | 4. O sistema exibe uma mensagem informando que a reserva não foi encontrada. |
+
+
+</details>
+
+<details>
+<summary>Fluxo de Exceção 3 - Falha de comunicação com o servidor</summary>
+
+| **Ações do Ator**                                         | **Ações do Sistema**                                       |
+|-----------------------------------------------------------|-----------------------------------------------------------|
+| 1. O hóspede tenta cancelar uma reserva.                 | 2. O sistema inicia o processo de cancelamento.           |
+| 3. O sistema enfrenta uma falha de comunicação com o servidor. | 4. O sistema exibe uma mensagem de erro informando que a operação não pôde ser concluída. |
+
 
 </details>
 
@@ -104,14 +116,19 @@
 <details>
 <summary>Regras de Negócio Casos de Uso:</summary>
 
-| Número | Regra de Negócio                                                                                                                             |
-|--------|---------------------------------------------------------------------------------------------------------------------------------------------|
-| RN1    | O sistema deve permitir que o hóspede aplique múltiplos filtros de busca simultaneamente (ex.: localização, data, número de quartos, faixa de preço, tipo de propriedade). |
-| RN2    | O sistema deve exibir apenas propriedades que estejam disponíveis para as datas selecionadas e que atendam aos critérios de busca.         |
-| RN3    | O sistema deve oferecer uma funcionalidade de ordenação dos resultados por critérios como preço, avaliação dos usuários e proximidade à localização especificada. |
-| RN4    | O sistema deve limitar o número de resultados por página e fornecer navegação por paginação quando a lista exceder o limite configurado.  |
-| RN5    | O sistema deve exibir uma mensagem informando ao hóspede quando nenhuma propriedade for encontrada com os filtros aplicados, sugerindo ajustes nos parâmetros de busca. |
-| RN6    | O hóspede pode salvar os critérios de busca no sistema para reutilizá-los em consultas futuras e receber notificações automáticas de novas propriedades que correspondam aos filtros salvos. |
+| **Número** | **Regra de Negócio**                                                                                                                                           |
+|------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| RN1        | O hóspede pode cancelar uma reserva sem penalidades até 48 horas antes da data de check-in.                                                                  |
+| RN2        | Se o cancelamento ocorrer entre 48 e 24 horas antes do check-in, uma taxa de 20% do valor total da reserva será aplicada.                                   |
+| RN3        | Cancelamentos realizados com menos de 24 horas de antecedência resultam na perda total do valor da reserva, sem reembolso.                                   |
+| RN4        | O sistema deve notificar o anfitrião imediatamente após a confirmação do cancelamento da reserva pelo hóspede.                                               |
+| RN5        | O hóspede deve estar autenticado para cancelar uma reserva.                                                                                                   |
+| RN6        | O sistema deve exibir a política de cancelamento aplicável ao hóspede antes de confirmar o cancelamento.                                                     |
+| RN7        | O hóspede deve receber um e-mail de confirmação detalhando o cancelamento e quaisquer penalidades aplicáveis.                                                |
+| RN8        | O sistema deve permitir que o hóspede visualize suas reservas ativas antes de iniciar o processo de cancelamento.                                           |
+| RN9        | O cancelamento de uma reserva deve atualizar automaticamente a disponibilidade da propriedade no sistema do anfitrião.                                       |
+| RN10       | Se o hóspede tentar cancelar uma reserva não encontrada, o sistema deve informar que a reserva não existe e não deve permitir o cancelamento.                |
+
 
 </details>
 
