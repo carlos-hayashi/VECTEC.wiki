@@ -1,0 +1,1 @@
+WIKI destinada para a publicação dos Diagramas de Classe de Projeto para os respectivos casos de uso.
