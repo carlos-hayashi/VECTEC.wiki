@@ -5,4 +5,5 @@
 ![image](https://github.com/user-attachments/assets/5192361d-b3ff-4884-a81f-f663bb2f402b)
 
 ## Edson Luiz Cardoso Ohira (10419663) - Cancelar Reserva (Hóspede)
-![image](https://github.com/user-attachments/assets/979d49b7-ae4c-4184-b18c-909d80309cee)
+![image](https://github.com/user-attachments/assets/59507827-c5b9-4d95-9c8e-e0c269c836e6)
+
