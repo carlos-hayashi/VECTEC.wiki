@@ -7,3 +7,5 @@
 ## Vinicius Oliveira Piccazzio (10419471): Aprovar Reserva
 ![image](https://github.com/user-attachments/assets/dfd74c00-f73e-480b-8a2c-26bc5b1a1ca8)
 
+##Vitor Tibães Santos (10418976): Reservar Acomodação
+![image](https://github.com/user-attachments/assets/74c54449-2b64-4247-9094-e36f79479273)
