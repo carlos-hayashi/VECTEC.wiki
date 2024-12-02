@@ -5,7 +5,7 @@
 ![image](https://github.com/user-attachments/assets/b6507e76-b1ab-4b00-9b51-11cd1edd73bc)
 
 ## Edson Luiz Cardoso Ohira (10419663): Cancelar Reserva (Hóspede)
-![image](https://github.com/user-attachments/assets/c35bf7a6-cef8-4790-ba23-b034f2bfd449)
+![image](https://github.com/user-attachments/assets/3703334a-8959-4638-bcad-93c5a8bbb990)
 
 ## Vitor Tibães Santos (10418976): Reservar acomodação
 ![image](https://github.com/user-attachments/assets/403559f6-2f9d-4bd7-bdb2-c3e6a5a77352)
