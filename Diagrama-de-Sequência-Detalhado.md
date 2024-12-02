@@ -1,5 +1,5 @@
 ## Edson Luiz Cardoso Ohira (10419663): Cancelar Reserva (Hóspede)
-![image](https://github.com/user-attachments/assets/612b986b-9874-488c-92ba-1ddc9100137c)
+![image](https://github.com/user-attachments/assets/947639b3-eec8-4fc3-8f54-cf0845eaad0c)
 
 ## Carlos Eduardo Hayashi (10419790): Publicar Propriedade
 ![image](https://github.com/user-attachments/assets/8a3d66b0-abae-4228-9446-ec1aa98cd665)
